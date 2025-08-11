@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обработчик имен</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Обработчик клиентских имен</h1>
+            <p>Определение пола и исправление опечаток с помощью локальной LLM</p>
+        </header>
+        
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="nameInput" placeholder="Введите имя..." />
+                    <button onclick="processName()" id="processBtn">Обработать</button>
+                </div>
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <span>Обработка...</span>
+                </div>
+            </div>
+            
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>Результат обработки:</h2>
+                <div id="resultContent"></div>
+            </div>
+            
+            <div class="examples">
+                <h3>Примеры для тестирования:</h3>
+                <div class="example-buttons">
+                    <button onclick="testName('Александр')" class="example-btn">Александр</button>
+                    <button onclick="testName('Александра')" class="example-btn">Александра</button>
+                    <button onclick="testName('Алксандр')" class="example-btn">Алксандр</button>
+                    <button onclick="testName('Мария')" class="example-btn">Мария</button>
+                    <button onclick="testName('Маря')" class="example-btn">Маря</button>
+                    <button onclick="testName('Дмитрий')" class="example-btn">Дмитрий</button>
+                    <button onclick="testName('Екатерина')" class="example-btn">Екатерина</button>
+                </div>
+            </div>
+            
+            <div class="batch-section">
+                <h3>Пакетная обработка:</h3>
+                <div class="batch-input">
+                    <textarea id="batchInput" placeholder="Введите имена, каждое с новой строки..."></textarea>
+                    <button onclick="batchProcess()" id="batchBtn">Обработать пакет</button>
+                </div>
+                <div class="batch-results" id="batchResults" style="display: none;">
+                    <h4>Результаты пакетной обработки:</h4>
+                    <div id="batchContent"></div>
+                </div>
+            </div>
+            
+            <div class="api-info">
+                <h3>API Endpoints:</h3>
+                <div class="endpoint-list">
+                    <div class="endpoint">
+                        <strong>POST /api/process-name</strong>
+                        <p>Обработка одного имени</p>
+                    </div>
+                    <div class="endpoint">
+                        <strong>POST /api/batch-process</strong>
+                        <p>Пакетная обработка имен</p>
+                    </div>
+                    <div class="endpoint">
+                        <strong>GET /api/statistics</strong>
+                        <p>Статистика обработки</p>
+                    </div>
+                    <div class="endpoint">
+                        <strong>GET /health</strong>
+                        <p>Проверка состояния сервиса</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by Ollama LLM | Name Processor v1.0.0</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
